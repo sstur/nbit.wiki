@@ -70,7 +70,7 @@ Some of this will be be fixed the upcoming v5 of Express, but most of this liter
 
 ## A better way
 
-If you think about it, the `request` (or `req`) is the input to a route handler, and the `response` (or `res`) is the result. One in, one out. But in what world does it make sense to take the input and the output as parameters, mutate a bunch of stuff and then return nothing?
+If you think about it, the `request` (or `req`) is the input to a route handler, and the `response` (or `res`) is the result. One in, one out. Does it really make sense to take the input _and the output_ as parameters, mutate a bunch of stuff and then return nothing?
 
 Comparatively, more modern systems have all taken the approach of receiving a Request and returning a response (Deno, Bun, Cloudflare workers, service workers).
 
