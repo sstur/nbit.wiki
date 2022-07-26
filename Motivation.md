@@ -75,7 +75,17 @@ If you think about it, the `request` (or `req`) is the input to a route handler,
 Comparatively, more modern systems have all taken the approach of receiving a Request and returning a response (Deno, Bun, Cloudflare workers, service workers).
 
 ```ts
-// TODO: Add example
+// Cloudflare workers example from https://blog.cloudflare.com/workers-javascript-modules/
+export default {
+  fetch(request) {
+    if (request.url.endsWith("/index.html") {
+       return new Response(html, {
+          headers: { "Content-Type": "text/html" }
+       });
+    }
+    return fetch(request);
+  }
+}
 ```
 
 This is easier to test, easier to write types for, much harder to shoot ourselves in the foot (we can't end the request twice) and the API feels much more natural to a modern-day TypeScript developer.
